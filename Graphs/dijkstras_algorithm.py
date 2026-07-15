@@ -23,6 +23,9 @@ class Graph:
         while min_priority_queue:
             curr_weight, curr_node = heapq.heappop(min_priority_queue)
 
+            if curr_weight > distance[curr_node]:
+                continue
+
             for v, weight in self.adj_list[curr_node]:
                 if distance[curr_node] + weight < distance[v]:
                     distance[v] = distance[curr_node] + weight
